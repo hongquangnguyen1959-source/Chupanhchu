@@ -226,12 +226,24 @@ export default function App() {
           });
 
           if (!res.ok) {
-            let errMsg = "Không thể nhận diện chữ viết tay.";
+            let errMsg = "";
             try {
               const errJson = await res.json();
               if (errJson?.error) errMsg = errJson.error;
             } catch {
-              // Keep default message
+              // Non-JSON response (e.g. HTML 404/413/504 from hosting layer)
+            }
+            if (!errMsg) {
+              if (res.status === 404) {
+                errMsg =
+                  "Không tìm thấy máy chủ nhận diện (/api). Hãy đảm bảo đã đồng bộ thư mục api/ và cấu hình GEMINI_API_KEY trên Vercel.";
+              } else if (res.status === 413) {
+                errMsg = "Dung lượng ảnh gửi lên quá lớn. Hãy thử chọn ảnh có kích thước nhỏ hơn.";
+              } else if (res.status === 504) {
+                errMsg = "Quá thời gian chờ phản hồi từ máy chủ nhận diện. Vui lòng thử lại.";
+              } else {
+                errMsg = `Không thể nhận diện chữ viết tay (mã lỗi ${res.status}).`;
+              }
             }
             throw new Error(errMsg);
           }
