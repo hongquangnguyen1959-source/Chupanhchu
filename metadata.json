@@ -1,0 +1,6 @@
+{
+  "name": "Bút Số",
+  "description": "Chuyển đổi ảnh chữ viết tay thành văn bản đánh máy chuẩn xác và xuất file PDF chuyên nghiệp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
